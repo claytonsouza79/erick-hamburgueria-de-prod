@@ -1,0 +1,445 @@
+/* =============================================
+   HAMBURGUERIA D.E — Estilo Principal
+   ============================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Lato:wght@300;400;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --marrom-escuro: #3b1f14;
+  --marrom-medio: #5a2d1d;
+  --laranja-principal: #d2691e;
+  --laranja-claro: #ffb347;
+  --amarelo-dourado: #ffcc70;
+  --creme: #fff8ee;
+  --creme-claro: #faf9f8;
+  --bege: #ffe4c4;
+  --texto-escuro: #2b1b12;
+  --branco: #ffffff;
+  --sombra: rgba(0, 0, 0, 0.15);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Lato', Arial, sans-serif;
+  background-color: var(--creme-claro);
+  color: var(--texto-escuro);
+  line-height: 1.6;
+}
+img{
+  size: 2.5rem;
+  border-radius: 50px;
+}
+/* =============================================
+   CABEÇALHO
+   ============================================= */
+
+.cabecalho {
+  background: linear-gradient(135deg, var(--marrom-escuro), var(--marrom-medio));
+  text-align: center;
+  padding: 50px 20px 40px;
+  border-bottom: 5px solid var(--laranja-claro);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.cabecalho h1 {
+  font-family: 'Oswald', sans-serif;
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--amarelo-dourado);
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.cabecalho p {
+  font-size: 18px;
+  color: #f5e6c8;
+  font-weight: 300;
+  letter-spacing: 0.5px;
+  margin-bottom: 5px;
+}
+
+/* =============================================
+   NAVEGAÇÃO
+   ============================================= */
+
+.navegacao {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.navegacao a {
+  text-decoration: none;
+  color: var(--branco);
+  background-color: var(--laranja-principal);
+  padding: 10px 20px;
+  border-radius: 25px;
+  display: inline-block;
+  transition: all 0.3s ease;
+  font-weight: 700;
+  font-family: 'Oswald', sans-serif;
+  letter-spacing: 0.5px;
+  font-size: 15px;
+  border: 2px solid transparent;
+}
+
+.navegacao a:hover {
+  background-color: transparent;
+  border-color: var(--laranja-claro);
+  color: var(--laranja-claro);
+  transform: translateY(-3px);
+  box-shadow: 0 4px 15px rgba(210, 105, 30, 0.4);
+}
+
+/* =============================================
+   CARROSSEL
+   ============================================= */
+
+.carousel-container {
+  max-width: 100%;
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+}
+
+.slide {
+  display: none;
+}
+
+.slide img {
+  width: 100%;
+  height: 450px;
+  object-fit: cover;
+  display: block;
+}
+
+.caption {
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.75), transparent);
+  color: var(--branco);
+  padding: 30px 20px 18px;
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  text-align: center;
+  font-family: 'Oswald', sans-serif;
+  font-size: 20px;
+  letter-spacing: 0.5px;
+}
+
+.prev,
+.next {
+  cursor: pointer;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 14px 18px;
+  color: var(--branco);
+  font-weight: bold;
+  font-size: 22px;
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 4px;
+  user-select: none;
+  transition: background 0.3s;
+  z-index: 10;
+}
+
+.next {
+  right: 0;
+}
+
+.prev:hover,
+.next:hover {
+  background-color: rgba(0, 0, 0, 0.75);
+}
+
+.dots-container {
+  text-align: center;
+  padding: 12px;
+  background-color: var(--marrom-escuro);
+}
+
+.dot {
+  cursor: pointer;
+  height: 12px;
+  width: 12px;
+  margin: 0 5px;
+  background-color: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  display: inline-block;
+  transition: background 0.3s;
+}
+
+.dot.active,
+.dot:hover {
+  background-color: var(--laranja-claro);
+}
+
+.fade {
+  animation: fadeAnim 1s ease-in-out;
+}
+
+@keyframes fadeAnim {
+  from { opacity: 0.3; }
+  to   { opacity: 1; }
+}
+
+/* =============================================
+   SEÇÕES GERAIS
+   ============================================= */
+
+.bio-hamburgueria,
+.menu,
+.horario-atendimento,
+.final {
+  background-color: var(--creme);
+  margin: 30px auto;
+  padding: 30px 35px;
+  border-radius: 16px;
+  border: 2px solid var(--laranja-principal);
+  box-shadow: 0 6px 20px var(--sombra);
+  max-width: 960px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.bio-hamburgueria:hover,
+.menu:hover,
+.horario-atendimento:hover,
+.final:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(210, 105, 30, 0.2);
+}
+
+.bio-hamburgueria h2,
+.menu h2,
+.horario-atendimento h2,
+.final h2 {
+  font-family: 'Oswald', sans-serif;
+  color: var(--marrom-escuro);
+  margin-bottom: 16px;
+  font-size: 30px;
+  border-bottom: 3px solid var(--laranja-claro);
+  padding-bottom: 10px;
+  letter-spacing: 0.5px;
+}
+
+.bio-hamburgueria p {
+  font-size: 16px;
+  color: #4a3020;
+  line-height: 1.8;
+}
+
+/* =============================================
+   CARDÁPIO
+   ============================================= */
+
+.menu h3 {
+  font-family: 'Oswald', sans-serif;
+  color: var(--laranja-principal);
+  margin-top: 20px;
+  margin-bottom: 12px;
+  font-size: 20px;
+  letter-spacing: 0.3px;
+}
+
+.menu ul {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 8px;
+}
+
+.menu li {
+  background-color: var(--bege);
+  padding: 12px 16px;
+  border-radius: 10px;
+  transition: all 0.25s ease;
+  border-left: 5px solid var(--laranja-principal);
+  font-size: 15px;
+}
+
+.menu li:hover {
+  background-color: var(--laranja-principal);
+  color: var(--branco);
+  transform: translateX(5px);
+  border-left-color: var(--marrom-escuro);
+}
+
+/* =============================================
+   HORÁRIO DE ATENDIMENTO
+   ============================================= */
+
+.horario-atendimento p {
+  background-color: var(--bege);
+  margin: 8px 0;
+  padding: 14px 16px;
+  border-radius: 10px;
+  transition: all 0.3s;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.horario-atendimento p:hover {
+  background-color: var(--laranja-principal);
+  color: var(--branco);
+}
+
+/* =============================================
+   FORMULÁRIO DE CONTATO
+   ============================================= */
+
+form {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20px;
+}
+
+form label {
+  margin-top: 14px;
+  margin-bottom: 5px;
+  font-weight: 700;
+  color: var(--marrom-escuro);
+  font-size: 15px;
+}
+
+form input,
+form textarea {
+  padding: 12px 15px;
+  border: 2px solid #e0c9b0;
+  border-radius: 10px;
+  outline: none;
+  background-color: var(--branco);
+  color: var(--texto-escuro);
+  font-size: 15px;
+  transition: border-color 0.3s;
+  font-family: 'Lato', sans-serif;
+}
+
+form input:focus,
+form textarea:focus {
+  border-color: var(--laranja-principal);
+  box-shadow: 0 0 0 3px rgba(210, 105, 30, 0.15);
+}
+
+form textarea {
+  resize: vertical;
+  height: 130px;
+}
+
+form button {
+  margin-top: 18px;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  background-color: var(--laranja-principal);
+  color: var(--branco);
+  font-size: 16px;
+  font-weight: 700;
+  font-family: 'Oswald', sans-serif;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  letter-spacing: 1px;
+}
+
+form button:hover {
+  background-color: var(--marrom-escuro);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(59, 31, 20, 0.35);
+}
+
+.final p {
+  margin-top: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--laranja-principal);
+}
+
+/* =============================================
+   FOOTER
+   ============================================= */
+
+footer {
+  background: linear-gradient(135deg, var(--marrom-escuro), var(--marrom-medio));
+  text-align: center;
+  padding: 25px 20px;
+  margin-top: 40px;
+  border-top: 4px solid var(--laranja-claro);
+}
+
+footer p {
+  color: #f5e6c8;
+  font-size: 14px;
+  line-height: 2;
+}
+
+footer p:first-child {
+  font-family: 'Oswald', sans-serif;
+  font-size: 16px;
+  color: var(--amarelo-dourado);
+}
+
+/* =============================================
+   RESPONSIVO — MOBILE
+   ============================================= */
+
+@media (max-width: 768px) {
+
+  .cabecalho {
+    padding: 30px 15px 25px;
+    position: static;
+  }
+
+  .cabecalho h1 {
+    font-size: 30px;
+  }
+
+  .cabecalho p {
+    font-size: 15px;
+  }
+
+  .navegacao {
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .navegacao a {
+    width: 85%;
+    text-align: center;
+  }
+
+  .slide img {
+    height: 220px;
+  }
+
+  .caption {
+    font-size: 14px;
+    padding: 20px 15px 12px;
+  }
+
+  .bio-hamburgueria,
+  .menu,
+  .horario-atendimento,
+  .final {
+    margin: 15px;
+    padding: 20px;
+  }
+
+  .menu ul {
+    grid-template-columns: 1fr;
+  }
+}
